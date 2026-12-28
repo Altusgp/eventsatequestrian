@@ -1,29 +1,29 @@
-# Landing page (responsive) — design reference
+# Events at Equestrian Woods
 
-This is a design mockup created in a visual design tool (an appifact
-design canvas), exported as a standalone page. Treat it as a REFERENCE
-MOCKUP, not production code: the markup and inline styles carry the
-design's precise values — colors, font sizes, spacing, radii, shadows,
-layout — which an implementation should replicate faithfully in its own
-components and styling system rather than copy wholesale.
+The website at https://eventsatequestrian.com, served by GitHub Pages from the `main` branch.
+`CNAME` holds the custom domain.
 
-## Contents
+## Pages
 
-- `Main.dc.html` — the artboard (a Design Component: an `<x-dc>`
-  template + a small logic class). The values to replicate live in its
-  inline `style="…"` attributes and the `<helmet><style>` block.
-- `assets/` — files uploaded to the design (images, fonts, media)
-- `support.js`, `vendor/react*.js` — the runtime that renders the
-  component in a browser; not part of the design.
+- `index.html` – the venue: overview, rates, hosted bar, directions, questions and a general inquiry form
+- `weddings.html` – wedding packages, bar packages and the wedding inquiry form
+- `events.html` – corporate and private events, the hourly rate and the event inquiry form
+- `gallery.html` – photos, with a full-screen viewer
 
-## Uploaded files
+All pages share `site.css` and `site.js`. Photos are in `img/`, fonts in `fonts/`.
 
-Images, fonts and media uploaded to the design are written once each under
-`assets/` — 5 in this export — and the exported files refer to them there. A
-reference a script puts together while the page runs (for example
-`"/_blob/" + id`) is not rewritten and does not load from this folder.
+## Inquiry forms
 
-## Viewing
+`site.js` sends each form through EmailJS (service and template IDs at the top of the file).
+The email's layout is the template in the EmailJS dashboard; `emailjs-template.html` is a copy of it.
+Name, email, phone, event type and preferred date fill the template's own fields; every other
+answer is listed in the message.
 
-Serve the folder (e.g. `python3 -m http.server`) and open `Main.dc.html`;
-some browsers block the scripts over file://.
+## Address
+
+The venue address appears in each page's footer and structured data (`application/ld+json`), and in
+the "Find us" section and map on `index.html`. Change it in all of those places together.
+
+## Previewing
+
+Serve the folder, for example `python -m http.server`, and open http://localhost:8000.
