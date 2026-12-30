@@ -1,4 +1,16 @@
 {
+  // Phone menu: the menu button opens and closes the links and the Reserve button (styles in site.css).
+  const nav = document.querySelector(".top nav"), menuBtn = nav && nav.querySelector(".menu-btn");
+  if (menuBtn) {
+    const isOpen = () => nav.classList.contains("open");
+    const setMenu = open => { nav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); };
+    menuBtn.addEventListener("click", () => setMenu(!isOpen()));
+    nav.addEventListener("click", e => { if (e.target.closest(".links a, .book")) setMenu(false); });
+    document.addEventListener("click", e => { if (isOpen() && !nav.contains(e.target)) setMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && isOpen()) { setMenu(false); menuBtn.focus(); } });
+    matchMedia("(min-width: 801px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+  }
+
   // Inquiries are emailed through EmailJS, using the same service and email template as the
   // previous version of this site (see emailjs-template.html for the template's layout).
   const EMAILJS = { service: "service_00va7ij", template: "template_hzm7mqf", publicKey: "Mi-GrkozRLtT-8Jg5" };
